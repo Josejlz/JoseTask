@@ -1,8 +1,32 @@
-### Create a user
+### Crear un usuario
 POST http://localhost:8080/api/users
 Content-Type: application/json
 
 { "name": "Jose", "email": "jose@example.com" }
 
-### List users
+### Listar Usuarios
 GET http://localhost:8080/api/users
+
+### Crear proyecto
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{ "name": "Mi primer proyecto", "description": "Aprendiendo Spring", "ownerId": 1 }
+
+### Proyecto con usuario perdido (Se espera 404)
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{ "name": "Ghost", "ownerId": 999 }
+
+### Listar usuario
+GET http://localhost:8080/api/projects?ownerId=1
+
+### Actualizar
+PUT http://localhost:8080/api/projects/1
+Content-Type: application/json
+
+{ "name": "Renamed", "description": "Updated" }
+
+### Borrar
+DELETE http://localhost:8080/api/projects/1

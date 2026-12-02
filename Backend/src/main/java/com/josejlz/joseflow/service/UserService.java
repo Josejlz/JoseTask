@@ -31,7 +31,7 @@ public class UserService {
     public UserResponse getById(Long id){
         return userRepository.findById(id)
                 .map(UserResponse::from)
-                .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+                .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
     }
 
     public List<UserResponse> getAll() {
